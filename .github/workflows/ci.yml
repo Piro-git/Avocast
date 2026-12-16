@@ -1,0 +1,25 @@
+# Continuous integration: on every push / pull request the tests run and the
+# notebook is executed from top to bottom, so broken code is detected immediately.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests (data, model quality gate, Streamlit app)
+        run: pytest -q
+      - name: Execute notebook
+        working-directory: notebooks
+        run: jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=900 --output /tmp/executed.ipynb AvoCast_Prophet_Forecast.ipynb
