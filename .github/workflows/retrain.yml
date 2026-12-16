@@ -1,0 +1,32 @@
+# Scheduled retraining: every Monday the model is retrained and the newest
+# 13-week forecast + business signal are committed to outputs/.
+name: Weekly retraining
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays 05:17 UTC
+  workflow_dispatch:         # allows a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Retrain model and write forecast
+        run: python scripts/retrain.py
+      - name: Commit new forecast
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add outputs/
+          git diff --cached --quiet || git commit -m "Weekly retraining: update forecast"
+          git push
