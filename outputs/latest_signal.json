@@ -1,0 +1,14 @@
+{
+  "region": "TotalUS",
+  "type": "conventional",
+  "data_until": "2018-03-25",
+  "last_actual_price": 1.03,
+  "change_next_4_weeks_pct": 2.4,
+  "signal": "STABLE",
+  "actions": [
+    "Keep regular price",
+    "Standard order volume",
+    "Promotions possible as planned"
+  ],
+  "retrained_at_utc": "2026-12-10 17:28"
+}
