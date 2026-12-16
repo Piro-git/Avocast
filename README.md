@@ -66,4 +66,4 @@ Kiggins, J. (2018). *Avocado prices* [Data set]. Kaggle. https://www.kaggle.com/
 
 ## Use of AI tools
 
-An AI assistant (Claude, Anthropic) was used to draft code and documentation. All code was reviewed, executed and checked by the author.
+Claude (Anthropic) was used to understand the technical side of Prophet and of working with the datase and to help writing the code. All results were run, checked, written and interpreted by the author.
